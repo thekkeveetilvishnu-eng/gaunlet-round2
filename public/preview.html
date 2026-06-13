@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Brand Lab — Skin Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Archivo:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="cursor-dot"></div><div class="cursor-ring"></div><div class="cursor-label" id="cursorLabel"></div>
+  <canvas id="webTrail"></canvas>
+  <div class="halftone"></div><div class="halftone-red"></div><div class="halftone-blue"></div>
+
+  <div class="topbar">
+    <div class="brand"><b>The Brand Lab</b><span class="tag">ROUND 2 · PREVIEW</span></div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span class="pill live">VIZZ</span>
+      <span class="timer">62:14</span>
+    </div>
+  </div>
+
+  <div class="marquee m2"><div class="marquee-track">
+    <span>Brand Genesis</span><span class="hl">★</span><span>Positioning</span><span class="hl">★</span><span>Voice</span><span class="hl">★</span><span>Survive the constraint</span><span class="hl">★</span>
+    <span>Brand Genesis</span><span class="hl">★</span><span>Positioning</span><span class="hl">★</span><span>Voice</span><span class="hl">★</span><span>Survive the constraint</span><span class="hl">★</span>
+  </div></div>
+
+  <div class="wrap">
+    <div class="hero">
+      <div class="eyebrow">Your hand · dealt fresh</div>
+      <h1>Build the brand.</h1>
+      <p>One product. One person. One rule you can't break. You have <span class="mono">90 minutes</span>.</p>
+    </div>
+
+    <div class="hand">
+      <div class="card product"><div class="ctype"><span class="dot"></span>Product</div>
+        <div class="cname">Premium oats for gamers</div>
+        <p class="cnote">High-protein, fast-fuel oats positioned for late-night gaming sessions.</p></div>
+      <div class="card persona"><div class="ctype"><span class="dot"></span>Audience</div>
+        <div class="cname">24, gamer, Indore</div>
+        <p class="cnote">Low income, lives with family, spends on cosmetics in games before food brands.</p></div>
+      <div class="card constraint"><div class="ctype"><span class="dot"></span>Constraint</div>
+        <div class="cname">No celebrity · ₹50L · Tier-2 only</div>
+        <p class="cnote">Win attention without a famous face, only in Tier-2 markets.</p></div>
+    </div>
+
+    <div class="panel" style="margin-top:30px">
+      <div class="section-head"><h2>Your <span class="accent">submission</span></h2><span class="count">autosaves as you type</span></div>
+      <div class="row2">
+        <div class="field"><label>Brand name</label><input type="text" value="Respawn Oats"></div>
+        <div class="field"><label>Tagline</label><input type="text" value="Fuel that doesn't lag."></div>
+      </div>
+      <div class="field"><label>Positioning statement <span class="help">28 / 100 words</span></label>
+        <textarea>For late-night gamers in Tier-2 India who refuse to crash, Respawn is the fast-fuel oats that keeps your aim steady past 2am — because real fuel beats another energy drink.</textarea></div>
+      <div class="field"><label>Brand voice — write one social post</label>
+        <textarea>3am. Boss fight. Stomach growling. Respawn in 90 seconds, GG. 🎮</textarea></div>
+    </div>
+
+    <div class="panel" style="margin-top:24px">
+      <div class="section-head"><h2>Test it on <span class="accent">real people</span></h2><span class="pill">final read</span></div>
+      <div>
+        <div class="reaction"><div class="avatar">RK</div><div>
+          <div class="who"><b>Rohit, 24</b><span>Indore · gamer</span><span class="verdict buy">buy</span></div>
+          <p>"Finally something that gets the 2am grind. If it's actually under ₹50 a pack I'm in — that name slaps."</p></div></div>
+        <div class="reaction"><div class="avatar">SM</div><div>
+          <div class="who"><b>Sneha, 31</b><span>Bhopal · parent</span><span class="verdict maybe">maybe</span></div>
+          <p>"Sounds healthier than the energy drinks my son chugs. I'd buy it FOR him, but the messaging talks past me."</p></div></div>
+        <div class="reaction"><div class="avatar">AT</div><div>
+          <div class="who"><b>Arjun, 19</b><span>Nagpur · student</span><span class="verdict pass">pass</span></div>
+          <p>"Oats feel like a morning thing, not a gaming thing. I'm not convinced this beats a quick Maggi at midnight."</p></div></div>
+      </div>
+      <div class="btnrow" style="margin-top:18px">
+        <button class="btn accent" data-label="FIRE!">Get persona feedback</button>
+        <button class="btn ghost">Revise &amp; test again</button>
+        <button class="btn lg" style="flex:1" data-label="SLAM IT!">Submit final brand</button>
+      </div>
+    </div>
+
+    <p class="center muted mono" style="margin-top:30px;font-size:12px">This is a static preview with sample data. Move your mouse, click anywhere, and hover the buttons and cards.</p>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="comic-fx.js"></script>
+</body>
+</html>

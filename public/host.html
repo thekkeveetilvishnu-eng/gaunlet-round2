@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Brand Lab — Host</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Archivo:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="loader">
+    <div class="loader-logo">HOST!</div>
+    <div class="loader-bar"><i id="loadFill"></i></div>
+    <div class="loader-status" id="loadStatus">SUITING UP…</div>
+  </div>
+
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+  <div class="cursor-label" id="cursorLabel"></div>
+  <canvas id="webTrail"></canvas>
+  <div class="halftone"></div>
+  <div class="halftone-red"></div>
+  <div class="halftone-blue"></div>
+
+  <!-- PASSWORD GATE -->
+  <section id="gate" class="gate">
+    <div class="panel">
+      <div class="eyebrow">The Gauntlet · Round 2 · Control</div>
+      <h1>Host console</h1>
+      <p class="muted" style="margin:0 0 22px">Deal the brief, watch submissions land, read every brand for judging.</p>
+      <div class="field">
+        <label for="pw">Host password</label>
+        <input id="pw" type="text" placeholder="host password" autocomplete="off" />
+      </div>
+      <button id="hostJoin" class="btn accent lg" data-label="OPEN UP!">Open console</button>
+    </div>
+  </section>
+
+  <!-- CONSOLE -->
+  <div id="console" class="hidden">
+    <div class="topbar">
+      <div class="brand"><b>The Brand Lab</b><span class="tag">HOST CONSOLE</span></div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span id="statusPill" class="pill">not started</span>
+        <span id="timer" class="timer idle">--:--</span>
+      </div>
+    </div>
+
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>Host Control</span><span class="hl">★</span><span>Deal the brief</span><span class="hl">★</span><span>Watch it land</span><span class="hl">★</span><span>Judge the lot</span><span class="hl">★</span>
+        <span>Host Control</span><span class="hl">★</span><span>Deal the brief</span><span class="hl">★</span><span>Watch it land</span><span class="hl">★</span><span>Judge the lot</span><span class="hl">★</span>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <!-- CONTROLS -->
+      <div class="panel reveal" style="margin-top:30px">
+        <div class="section-head"><h2>Round <span class="accent">controls</span></h2>
+          <span class="count" id="teamCount">0 teams in lab</span></div>
+        <div class="btnrow">
+          <span class="mono" style="font-size:12px;color:var(--ink-soft);font-weight:600">DURATION</span>
+          <input id="dur" type="text" value="90" style="width:80px;text-align:center" />
+          <span class="mono" style="font-size:12px;color:var(--ink-soft);font-weight:600">MIN</span>
+          <button id="startBtn" class="btn accent" data-label="DEAL!">Deal brief &amp; start round</button>
+          <button id="forceBtn" class="btn ghost">Unlock feedback now</button>
+          <button id="closeBtn" class="btn ghost">Close round</button>
+          <button id="resetBtn" class="btn ghost danger" style="margin-left:auto">Reset</button>
+        </div>
+        <p class="muted mono" style="font-size:12px;margin:16px 0 0;font-weight:600">
+          Each team is dealt its own random hand on join. "Deal brief &amp; start" begins the timer for everyone at once.
+        </p>
+      </div>
+
+      <!-- SUBMISSIONS -->
+      <div class="panel reveal" style="margin-top:24px">
+        <div class="section-head"><h2>Submissions</h2>
+          <span class="count" id="subCount">0 submitted</span></div>
+        <div class="thead">
+          <div>Team</div><div>Brand</div><div>Tested</div><div>Status</div><div>Time</div>
+        </div>
+        <div id="rows"></div>
+        <div id="empty" class="center muted" style="padding:30px">No teams have joined yet.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETAIL DRAWER -->
+  <div id="drawer" class="hidden" style="position:fixed;inset:0;background:rgba(21,21,28,.5);z-index:8000;display:flex;justify-content:flex-end">
+    <div style="background:var(--paper);width:min(580px,100%);height:100%;overflow:auto;padding:26px;border-left:3px solid var(--ink)">
+      <div class="btnrow" style="justify-content:space-between">
+        <span class="eyebrow">Submission detail</span>
+        <button class="btn ghost" onclick="window.__closeDrawer()">Close</button>
+      </div>
+      <div id="drawerBody" style="margin-top:18px"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="host.js"></script>
+  <script src="comic-fx.js"></script>
+</body>
+</html>

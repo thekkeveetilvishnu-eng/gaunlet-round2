@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Brand Lab — Team</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Archivo:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- comic loader -->
+  <div id="loader">
+    <div class="loader-logo">THWIP!</div>
+    <div class="loader-bar"><i id="loadFill"></i></div>
+    <div class="loader-status" id="loadStatus">SUITING UP…</div>
+  </div>
+
+  <!-- comic cursor + background -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+  <div class="cursor-label" id="cursorLabel"></div>
+  <canvas id="webTrail"></canvas>
+  <div class="halftone"></div>
+  <div class="halftone-red"></div>
+  <div class="halftone-blue"></div>
+
+  <!-- JOIN GATE -->
+  <section id="gate" class="gate">
+    <div class="panel">
+      <div class="eyebrow">The Gauntlet · Round 2</div>
+      <h1>The Brand Lab</h1>
+      <p class="muted" style="margin:0 0 22px">You'll be dealt a product, an audience, and a constraint. Build a brand that survives all three.</p>
+      <div class="field">
+        <label for="teamName">Team name</label>
+        <input id="teamName" type="text" placeholder="e.g. Northpoint Studio" maxlength="40" autocomplete="off" />
+      </div>
+      <button id="joinBtn" class="btn accent lg" data-label="LET'S GO!"><span></span> Enter the lab</button>
+    </div>
+  </section>
+
+  <!-- MAIN APP -->
+  <div id="app" class="hidden">
+    <div class="topbar">
+      <div class="brand"><b>The Brand Lab</b><span class="tag">ROUND 2</span></div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span id="teamPill" class="pill"></span>
+        <span id="timer" class="timer idle">--:--</span>
+      </div>
+    </div>
+
+    <!-- comic marquee -->
+    <div class="marquee m2">
+      <div class="marquee-track">
+        <span>Brand Genesis</span><span class="hl">★</span><span>Positioning</span><span class="hl">★</span><span>Voice</span><span class="hl">★</span><span>Survive the constraint</span><span class="hl">★</span>
+        <span>Brand Genesis</span><span class="hl">★</span><span>Positioning</span><span class="hl">★</span><span>Voice</span><span class="hl">★</span><span>Survive the constraint</span><span class="hl">★</span>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <!-- WAITING FOR REVEAL -->
+      <section id="waiting" class="panel center hidden" style="margin-top:34px">
+        <div class="eyebrow" style="justify-content:center">Standby</div>
+        <h2 style="font-family:var(--display);font-size:34px;text-transform:uppercase;margin:10px 0;letter-spacing:.03em">Waiting for the host to deal the brief…</h2>
+        <p class="muted">Your three cards drop the moment Round 2 begins. Get your team ready.</p>
+      </section>
+
+      <!-- THE HAND -->
+      <section id="briefArea" class="hidden">
+        <div class="hero">
+          <div class="eyebrow">Your hand · dealt fresh</div>
+          <h1>Build the brand.</h1>
+          <p>One product. One person. One rule you can't break. You have <span class="mono" id="durLabel">90 minutes</span>.</p>
+        </div>
+
+        <div class="hand" id="hand"></div>
+
+        <!-- SUBMISSION -->
+        <div class="panel reveal" style="margin-top:30px">
+          <div class="section-head">
+            <h2>Your <span class="accent">submission</span></h2>
+            <span class="count">autosaves as you type</span>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="brandName">Brand name</label>
+              <input id="brandName" type="text" maxlength="60" placeholder="Name the brand" />
+            </div>
+            <div class="field">
+              <label for="tagline">Tagline</label>
+              <input id="tagline" type="text" maxlength="120" placeholder="One memorable line" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="positioning">Positioning statement <span class="help" id="posCount">0 / 100 words</span></label>
+            <textarea id="positioning" maxlength="1200" placeholder="For [who], [brand] is the [category] that [unique value] — because [reason to believe]."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="voiceSample">Brand voice — write one social post</label>
+            <textarea id="voiceSample" maxlength="600" placeholder="Write a post the way this brand would actually talk."></textarea>
+          </div>
+
+          <div class="field">
+            <label>Logo (optional image)</label>
+            <div class="file-row">
+              <label class="fake" id="logoLabel" for="logo">No file chosen</label>
+              <input id="logo" type="file" accept="image/*" />
+              <button type="button" class="btn ghost" onclick="document.getElementById('logo').click()">Upload</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PERSONA FEEDBACK -->
+        <div class="panel reveal" style="margin-top:24px">
+          <div class="section-head">
+            <h2>Test it on <span class="accent">real people</span></h2>
+            <span id="revPill" class="pill">1 revision</span>
+          </div>
+
+          <div id="fbLocked" class="locked">
+            <div class="eyebrow">Locked</div>
+            <p style="margin-top:10px">A five-person consumer panel will react — honestly — to your positioning.<br>
+              Unlocks at <span class="lock-time" id="unlockAt">45:00</span> remaining so you commit before you test.</p>
+          </div>
+
+          <div id="fbReady" class="hidden">
+            <p class="muted" style="margin-top:0">Send your current positioning to the panel. You get <b>one</b> reaction, then <b>one</b> revision, then a final read.</p>
+            <button id="fbBtn" class="btn accent" data-label="FIRE!">Get persona feedback</button>
+          </div>
+
+          <div id="fbPending" class="hidden center" style="padding:28px">
+            <span class="spinner"></span>
+            <p class="muted" style="margin:12px 0 0">The panel is reading your positioning…</p>
+          </div>
+
+          <div id="fbResults" class="hidden"></div>
+        </div>
+
+        <!-- FINAL SUBMIT -->
+        <div class="panel reveal" style="margin-top:24px">
+          <div class="section-head"><h2>Lock it <span class="accent">in</span></h2></div>
+          <p class="muted" style="margin-top:0">Final submit ends your round. The host and judges see exactly what's here now — no edits after.</p>
+          <button id="submitBtn" class="btn lg" data-label="SLAM IT!">Submit final brand</button>
+        </div>
+
+        <!-- SUBMITTED STATE -->
+        <div id="doneState" class="panel center hidden" style="margin-top:24px">
+          <div class="pill done" style="display:inline-block;margin-bottom:12px">Submitted</div>
+          <h2 style="font-family:var(--display);font-size:38px;text-transform:uppercase;margin:6px 0;letter-spacing:.03em">Your brand is in!</h2>
+          <p class="muted">Sit tight — the host is collecting every team's submission for judging.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="team.js"></script>
+  <script src="comic-fx.js"></script>
+</body>
+</html>
